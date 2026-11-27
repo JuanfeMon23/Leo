@@ -131,6 +131,11 @@ class TooManyRequestsError(AppError):
         )
 
 
+class DatabaseUnavailableError(AppError):
+    status_code = status.HTTP_503_SERVICE_UNAVAILABLE
+    code = "database_unavailable"
+
+
 def _error_response(
     status_code: int,
     code: str,

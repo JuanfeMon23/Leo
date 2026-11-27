@@ -19,6 +19,13 @@ class ErrorResponse(BaseModel):
     details: dict | list | str | None = None
 
 
+class HealthRead(BaseModel):
+    """Estado del servicio para el healthcheck de infraestructura."""
+
+    status: str = Field(examples=["ok"])
+    database: str = Field(examples=["ok"])
+
+
 class Page[T](BaseModel):
     """Respuesta paginada generica: `Page[XRead]`."""
 
@@ -43,7 +50,7 @@ _ERROR_DESCRIPTIONS: dict[int, str] = {
         "o regla de negocio incumplida (`weak_password`, `invalid_reference`...)."
     ),
     429: "Demasiados intentos (`too_many_attempts`). Lleva `Retry-After`.",
-    503: "Dependencia no disponible (`patient_role_unavailable`).",
+    503: "Dependencia no disponible (`database_unavailable`, `patient_role_unavailable`).",
 }
 
 

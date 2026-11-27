@@ -33,6 +33,6 @@ ENV PATH=/app/backend/.venv/bin:/usr/local/bin:/usr/local/sbin:/usr/sbin:/usr/bi
 USER app
 EXPOSE 8100
 HEALTHCHECK --interval=15s --timeout=3s --start-period=10s --retries=5 \
-  CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8100/openapi.json', timeout=2)"]
+  CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8100/api/v1/health', timeout=2)"]
 # --no-proxy-headers: la IP real la resuelve la app (LEO_TRUSTED_PROXIES).
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8100", "--no-proxy-headers"]

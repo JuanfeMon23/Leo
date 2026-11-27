@@ -11,6 +11,7 @@ from app.core.authz import configure_authz
 from app.core.client_auth import configure_client_auth
 from app.core.config import get_settings
 from app.core.exceptions import register_exception_handlers
+from app.core.health import health_router
 from app.core.request_meta import REQUEST_ID_HEADER, RequestIdMiddleware
 from app.core.service_authz import configure_service_authz
 from app.modules import applications, audit, auth, roles, settings, users
@@ -51,6 +52,7 @@ def create_app() -> FastAPI:
     )
     configure_client_auth(applications.authenticate_client)
 
+    app.include_router(health_router, prefix=API)
     app.include_router(auth.auth_router, prefix=f"{API}/auth")
     app.include_router(applications.applications_router, prefix=f"{API}/applications")
     app.include_router(roles.service_access_router, prefix=f"{API}/applications")
