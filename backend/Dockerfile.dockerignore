@@ -1,0 +1,15 @@
+# Lista blanca: solo lo que el build del backend necesita (contexto = raíz del repo).
+*
+!backend/app
+!backend/migrations
+!backend/alembic.ini
+!backend/pyproject.toml
+!backend/uv.lock
+!sdk/python/pyproject.toml
+!sdk/python/README.md
+!sdk/python/src
+**/__pycache__
+**/*.pyc
+**/tests
+**/conftest.py
+.env*

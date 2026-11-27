@@ -1,0 +1,18 @@
+# Contexto = raíz del repo: solo client/ y frontend/ sin dependencias ni artefactos locales.
+*
+!client
+!frontend
+**/node_modules
+**/.nuxt
+**/.output
+**/.nitro
+**/.vitest
+**/coverage
+**/*.tsbuildinfo
+**/*.test.*
+**/*.spec.*
+**/tests
+**/vitest*.config.ts
+**/*.md
+**/.env*
+**/Dockerfile*
